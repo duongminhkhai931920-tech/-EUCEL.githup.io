@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUCEL – Natural Eucalyptus Cotton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --cream-dark: #EDE6D6;
+      --brown: #6B4C2A;
+      --brown-light: #9B7450;
+      --green: #5A8A4A;
+      --green-light: #7AAD68;
+      --green-pale: #D4E8CC;
+      --kraft: #C9A96E;
+      --text: #3A2E20;
+      --text-light: #7A6A55;
+    }
+
+    html { scroll-behavior: smooth; }  
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107,76,42,0.12);
+      transition: padding 0.4s;
+    }
+    nav.scrolled { padding: 12px 60px; }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo svg { width: 32px; height: 32px; }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--brown);
+      letter-spacing: 2px;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--brown); color: var(--cream) !important;
+      padding: 8px 20px; border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--green); color: var(--cream) !important; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+    }
+    .hero-tag {
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); font-weight: 500;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+    }
+    .hero-tag::before {
+      content: ''; width: 32px; height: 1px; background: var(--green);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--brown); margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--green); }
+    .hero-desc {
+      font-size: 0.95rem; line-height: 1.8; color: var(--text-light);
+      max-width: 420px; margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      background: var(--brown); color: var(--cream);
+      padding: 14px 32px; text-decoration: none;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 2px; transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--green); transform: translateY(-2px); }
+    .btn-outline {
+      color: var(--brown); text-decoration: none;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 1px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--brown); padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-outline:hover { color: var(--green); border-color: var(--green); }
+    .hero-right {
+      position: relative; background: var(--cream-dark);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute; width: 600px; height: 600px;
+      border-radius: 50%; background: var(--green-pale);
+      opacity: 0.4; right: -150px; top: 50%; transform: translateY(-50%);
+    }
+    .hero-logo-display {
+      position: relative; z-index: 2;
+      text-align: center;
+    }
+    .hero-logo-display svg { width: 200px; height: 200px; }
+    .hero-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 600; color: var(--brown);
+      letter-spacing: 8px; display: block; margin-top: -10px;
+    }
+    .hero-brand-sub {
+      font-size: 0.75rem; letter-spacing: 4px; color: var(--green);
+      text-transform: uppercase; font-weight: 400; margin-top: 8px;
+    }
+    .leaf-deco {
+      position: absolute; opacity: 0.1;
+    }
+    .leaf-deco-1 { top: 60px; left: 30px; font-size: 120px; transform: rotate(-30deg); }
+    .leaf-deco-2 { bottom: 60px; right: 30px; font-size: 80px; transform: rotate(20deg); }
+
+    /* ─── STATS BAR ───────────────────────────────────── */
+    .stats-bar {
+      background: var(--brown); color: var(--cream);
+      display: flex; justify-content: center; gap: 0;
+      padding: 40px 60px;
+    }
+    .stat-item {
+      flex: 1; text-align: center;
+      border-right: 1px solid rgba(245,240,232,0.2);
+      padding: 0 40px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; display: block;
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      opacity: 0.7; margin-top: 4px;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────── */
+    .section { padding: 100px 80px; }
+    .section-tag {
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); font-weight: 500;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    }
+    .section-tag::before { content: ''; width: 32px; height: 1px; background: var(--green); }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300; line-height: 1.2; color: var(--brown);
+      margin-bottom: 28px;
+    }
+    .section-title em { font-style: italic; color: var(--green); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-text p {
+      font-size: 0.95rem; line-height: 1.9; color: var(--text-light); margin-bottom: 20px;
+    }
+    .about-name-origin {
+      background: var(--cream-dark); border-left: 3px solid var(--green);
+      padding: 24px 28px; margin-top: 32px; border-radius: 0 4px 4px 0;
+    }
+    .about-name-origin p { margin-bottom: 0; font-style: italic; }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: white; border-radius: 4px; padding: 40px;
+      box-shadow: 0 20px 60px rgba(107,76,42,0.12);
+    }
+    .about-card-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 600; color: var(--brown);
+      letter-spacing: 6px; margin-bottom: 4px;
+    }
+    .about-card-sub { font-size: 0.72rem; color: var(--green); letter-spacing: 3px; text-transform: uppercase; }
+    .divider { height: 1px; background: var(--cream-dark); margin: 28px 0; }
+    .info-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+    .info-icon { color: var(--green); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); }
+    .info-value { font-size: 0.88rem; color: var(--text); margin-top: 2px; }
+    .about-card-float {
+      position: absolute; bottom: -30px; right: -30px;
+      background: var(--green); color: white;
+      padding: 20px 28px; border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .float-num { font-size: 2rem; font-weight: 300; display: block; }
+    .float-txt { font-size: 0.72rem; letter-spacing: 1px; opacity: 0.9; }
+
+    /* ─── PRODUCTS ────────────────────────────────────── */
+    .products-section { background: var(--cream-dark); padding: 100px 80px; }
+    .products-header { text-align: center; max-width: 600px; margin: 0 auto 64px; }
+    .products-header .section-tag { justify-content: center; }
+    .products-header .section-tag::before { display: none; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .product-card {
+      background: var(--cream); border-radius: 4px; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(107,76,42,0.15); }
+    .product-img {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .product-img-bg { position: absolute; inset: 0; }
+    .product-img-icon { position: relative; z-index: 2; }
+    .product-body { padding: 28px; }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--brown); margin-bottom: 8px;
+    }
+    .product-desc { font-size: 0.85rem; line-height: 1.7; color: var(--text-light); margin-bottom: 20px; }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--green); font-weight: 600;
+    }
+    .product-price span { font-size: 0.75rem; color: var(--text-light); font-family: 'Jost', sans-serif; font-weight: 400; }
+    .product-tag {
+      display: inline-block; background: var(--green-pale); color: var(--green);
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+
+    /* ─── VALUES ──────────────────────────────────────── */
+    .values-section { padding: 100px 80px; }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 60px; }
+    .value-card {
+      padding: 36px 28px; border: 1px solid rgba(107,76,42,0.12);
+      border-radius: 4px; transition: border-color 0.3s, transform 0.3s;
+    }
+    .value-card:hover { border-color: var(--green); transform: translateY(-4px); }
+    .value-icon { font-size: 2rem; margin-bottom: 20px; }
+    .value-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--brown); margin-bottom: 12px;
+    }
+    .value-desc { font-size: 0.85rem; line-height: 1.7; color: var(--text-light); }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact-section {
+      background: var(--brown); color: var(--cream); padding: 100px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .contact-left .section-tag { color: var(--green-light); }
+    .contact-left .section-tag::before { background: var(--green-light); }
+    .contact-left .section-title { color: var(--cream); }
+    .contact-left .section-title em { color: var(--green-light); }
+    .contact-left p { color: rgba(245,240,232,0.75); font-size: 0.95rem; line-height: 1.8; }
+    .contact-details { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(245,240,232,0.1); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1rem;
+    }
+    .contact-item-text .label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+    .contact-item-text .value { font-size: 0.92rem; margin-top: 3px; }
+    .contact-item-text a { color: var(--cream); text-decoration: none; }
+    .contact-item-text a:hover { color: var(--green-light); }
+    .contact-right {
+      background: rgba(245,240,232,0.06); border: 1px solid rgba(245,240,232,0.15);
+      border-radius: 4px; padding: 48px;
+    }
+    .form-group { margin-bottom: 24px; }
+    .form-group label {
+      display: block; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      opacity: 0.7; margin-bottom: 8px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; background: rgba(245,240,232,0.08); border: 1px solid rgba(245,240,232,0.2);
+      color: var(--cream); padding: 12px 16px; border-radius: 2px; font-family: 'Jost', sans-serif;
+      font-size: 0.9rem; outline: none; transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--green-light);
+    }
+    .form-group textarea { resize: none; height: 100px; }
+    .btn-submit {
+      width: 100%; background: var(--green); color: white;
+      padding: 14px; border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+      font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 2px; transition: background 0.3s;
+    }
+    .btn-submit:hover { background: var(--green-light); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #2A1F13; color: rgba(245,240,232,0.6);
+      padding: 48px 80px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; color: var(--cream); letter-spacing: 4px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a {
+      text-decoration: none; color: rgba(245,240,232,0.5); font-size: 0.8rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-copy { font-size: 0.75rem; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border: 1px solid rgba(245,240,232,0.2);
+      border-radius: 50%; text-decoration: none; color: rgba(245,240,232,0.6);
+      font-size: 0.8rem; transition: border-color 0.3s, color 0.3s; margin-left: 8px;
+    }
+    .footer-social a:hover { border-color: var(--green-light); color: var(--green-light); }
+
+    /* ─── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0) rotate(-30deg); }
+      50% { transform: translateY(-15px) rotate(-25deg); }
+    }
+    @keyframes leafFloat2 {
+      0%, 100% { transform: translateY(0) rotate(20deg); }
+      50% { transform: translateY(-10px) rotate(25deg); }
+    }
+    .hero-left > * {
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-left .hero-tag { animation-delay: 0.1s; }
+    .hero-left .hero-title { animation-delay: 0.25s; }
+    .hero-left .hero-desc { animation-delay: 0.4s; }
+    .hero-left .hero-actions { animation-delay: 0.55s; }
+    .leaf-deco-1 { animation: leafFloat 6s ease-in-out infinite; }
+    .leaf-deco-2 { animation: leafFloat2 8s ease-in-out infinite; }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── MOBILE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 60px 24px; }
+      .section, .products-section, .values-section { padding: 60px 24px; }
+      .about-grid, .contact-section { grid-template-columns: 1fr; gap: 40px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .stats-bar { flex-wrap: wrap; padding: 40px 24px; }
+      footer { flex-direction: column; text-align: center; padding: 40px 24px; }
+      .about-card-float { position: static; margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ───────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 5 C20 5, 10 15, 10 22 C10 28 15 33 20 33 C25 33 30 28 30 22 C30 15 20 5 20 5Z" fill="#5A8A4A" opacity="0.7"/>
+      <path d="M20 5 C20 5, 25 12, 28 18" stroke="#7AAD68" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="nav-logo-text">EUCEL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Về Chúng Tôi</a></li>
+    <li><a href="#products">Sản Phẩm</a></li>
+    <li><a href="#values">Giá Trị</a></li>
+    <li><a href="#contact" class="nav-cta">Liên Hệ</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Thiên Nhiên · Bền Vững · Thuần Khiết</span>
+    <h1 class="hero-title">
+      Chăm sóc da từ<br>
+      <em>thiên nhiên</em><br>
+      bạch đàn
+    </h1>
+    <p class="hero-desc">
+      EUCEL tiên phong trong việc tạo ra sản phẩm từ sợi Lyocell sinh học, an toàn cho da và có khả năng phân hủy sinh học, hướng đến sự cân bằng giữa hiệu quả và trách nhiệm môi trường.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Khám Phá Sản Phẩm</a>
+      <a href="#about" class="btn-outline">
+        Tìm hiểu thêm
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-circle"></div>
+    <div class="leaf-deco leaf-deco-1">🌿</div>
+    <div class="leaf-deco leaf-deco-2">🍃</div>
+    <div class="hero-logo-display">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Eucalyptus leaves -->
+        <path d="M100 30 C100 30, 68 65, 68 88 C68 108 82 122 100 122 C118 122 132 108 132 88 C132 65 100 30 100 30Z" fill="#5A8A4A" opacity="0.75"/>
+        <path d="M100 30 C100 30, 118 52, 128 72" stroke="#7AAD68" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M100 30 C100 30, 82 52, 72 72" stroke="#7AAD68" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Small leaf detail -->
+        <path d="M128 72 C128 72, 138 68, 148 78 C140 82 128 80 128 72Z" fill="#7AAD68" opacity="0.6"/>
+        <path d="M72 72 C72 72, 62 68, 52 78 C60 82 72 80 72 72Z" fill="#7AAD68" opacity="0.4"/>
+      </svg>
+      <span class="hero-brand-name">EUCEL</span>
+      <span class="hero-brand-sub">Natural Eucalyptus Cotton</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ──────────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Sợi Lyocell sinh học</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Hóa chất độc hại</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <span class="stat-num">100</span>
+    <span class="stat-label">Viên bông / hộp</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Phân hủy sinh học</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ──────────────────────────────────────────── -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-tag">Về Chúng Tôi</div>
+      <h2 class="section-title">Doanh nghiệp tiên phong<br>sợi <em>sinh học xanh</em></h2>
+      <p>EUCEL – Công ty Cổ phần hoạt động trong lĩnh vực sản xuất và kinh doanh sản phẩm chăm sóc cá nhân, mỹ phẩm, đồng thời nghiên cứu và phát triển các sản phẩm từ sợi sinh học và vải không dệt có nguồn gốc từ gỗ bạch đàn và cellulose thực vật.</p>
+      <p>Hướng đến phát triển bền vững và bảo vệ môi trường, EUCEL mang đến những sản phẩm an toàn, hiệu quả và thân thiện với Trái Đất.</p>
+      <div class="about-name-origin">
+        <p><strong style="color:var(--brown)">EU</strong> = Eucalyptus (Gỗ bạch đàn) &nbsp;·&nbsp; <strong style="color:var(--green)">CEL</strong> = Cellulose/Lyocell (Sợi sinh học). Tên thương hiệu kết tinh triết lý: vật liệu tốt từ thiên nhiên, tạo ra sản phẩm bền vững cho cuộc sống.</p>
+      </div>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-card">
+        <div class="about-card-logo">EUCEL</div>
+        <div class="about-card-sub">Natural Eucalyptus Cotton</div>
+        <div class="divider"></div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Trụ sở chính</div>
+            <div class="info-value">75 Hoàng Văn Thái, Tân Mỹ, Q.7, TP.HCM</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🏭</span>
+          <div>
+            <div class="info-label">Nhà máy</div>
+            <div class="info-value">KCN VSIP 1, Thuận An, Bình Dương</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">Hotline</div>
+            <div class="info-value">1900 966 955</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">✉️</span>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">contact@eucel.vn</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card-float">
+        <span class="float-num">🌿 Xanh</span>
+        <span class="float-txt">Phân hủy sinh học 100%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ───────────────────────────────────────── -->
+<section class="products-section" id="products">
+  <div class="products-header reveal">
+    <div class="section-tag">Sản Phẩm</div>
+    <h2 class="section-title">Dòng sản phẩm<br><em>EUCEL Compressed Pad</em></h2>
+    <p style="color:var(--text-light);font-size:0.95rem;line-height:1.8;margin-top:16px">Bông tẩy trang dạng nén từ sợi Lyocell bạch đàn tự nhiên – mềm mại, an toàn và tiện lợi</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #EDE6D6, #D4E8CC)"></div>
+        <span class="product-img-icon">🧻</span>
+      </div>
+      <div class="product-body">
+        <span class="product-tag">Dòng Phổ Thông</span>
+        <div class="product-name">EUCEL Original</div>
+        <p class="product-desc">Bông tẩy trang dạng nén 100% sợi Lyocell bạch đàn. Nở ra khi gặp nước, mềm mịn và an toàn cho mọi loại da.</p>
+        <div class="product-price">135.000 – 155.000 đ <span>/ 100 viên</span></div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #D4E8CC, #B8D9A8)"></div>
+        <span class="product-img-icon">🌸</span>
+      </div>
+      <div class="product-body">
+        <span class="product-tag" style="background:#F0F8EE;color:#3D7A2F">Da Nhạy Cảm</span>
+        <div class="product-name">EUCEL Sensitive</div>
+        <p class="product-desc">Được thiết kế riêng cho da nhạy cảm. Xử lý sợi Lyocell cao cấp hơn, kiểm soát chất lượng nghiêm ngặt, dịu nhẹ tối đa.</p>
+        <div class="product-price">165.000 – 185.000 đ <span>/ 100 viên</span></div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #C9A96E22, #EDE6D6)"></div>
+        <span class="product-img-icon">🧳</span>
+      </div>
+      <div class="product-body">
+        <span class="product-tag" style="background:#FDF6EE;color:#9B7450">Du Lịch</span>
+        <div class="product-name">EUCEL Mini</div>
+        <p class="product-desc">Gói mini tiện lợi để mang theo khi du lịch, dùng thử. Nhỏ gọn, dễ bảo quản, không chiếm diện tích hành lý.</p>
+        <div class="product-price">Liên hệ <span>/ gói dùng thử</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── VALUES ─────────────────────────────────────────── -->
+<section class="values-section" id="values">
+  <div style="text-align:center;max-width:600px;margin:0 auto" class="reveal">
+    <div class="section-tag" style="justify-content:center">
+      <span style="display:block;width:32px;height:1px;background:var(--green)"></span>
+      Giá Trị Cốt Lõi
+    </div>
+    <h2 class="section-title">Chúng tôi cam kết với<br><em>thiên nhiên và bạn</em></h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-icon">🌿</div>
+      <div class="value-title">Nguồn Gốc Tự Nhiên</div>
+      <p class="value-desc">100% sợi Lyocell từ gỗ bạch đàn tái tạo, không sử dụng hóa chất độc hại trong quá trình sản xuất.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <div class="value-icon">♻️</div>
+      <div class="value-title">Phân Hủy Sinh Học</div>
+      <p class="value-desc">Sản phẩm có khả năng phân hủy sinh học hoàn toàn, giảm thiểu tác động đến môi trường so với sản phẩm thông thường.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <div class="value-icon">🛡️</div>
+      <div class="value-title">An Toàn Cho Da</div>
+      <p class="value-desc">Được kiểm định nghiêm ngặt, phù hợp cho mọi loại da kể cả da nhạy cảm. Không gây kích ứng, mềm mịn và êm dịu.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-3">
+      <div class="value-icon">🏭</div>
+      <div class="value-title">Sản Xuất Trong Nước</div>
+      <p class="value-desc">Nhà máy tại KCN VSIP Bình Dương, đảm bảo kiểm soát chất lượng từ nguyên liệu đến thành phẩm, hỗ trợ kinh tế địa phương.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────── -->
+<section class="contact-section" id="contact">
+  <div class="contact-left reveal">
+    <div class="section-tag">Liên Hệ</div>
+    <h2 class="section-title">Hãy kết nối<br>cùng <em>EUCEL</em></h2>
+    <p>Chúng tôi luôn sẵn sàng lắng nghe và đồng hành cùng bạn trên hành trình sống xanh, tiêu dùng có trách nhiệm.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="label">Địa chỉ</div>
+          <div class="value">Manulife Plaza, 75 Hoàng Văn Thái, Q.7, TP.HCM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <div class="label">Hotline</div>
+          <div class="value"><a href="tel:1900966955">1900 966 955</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:contact@eucel.vn">contact@eucel.vn</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div class="contact-item-text">
+          <div class="label">Website</div>
+          <div class="value"><a href="https://www.eucel.vn" target="_blank">www.eucel.vn</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">f</div>
+        <div class="contact-item-text">
+          <div class="label">Facebook</div>
+          <div class="value"><a href="https://facebook.com/eucel.2026" target="_blank">facebook.com/eucel.2026</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal reveal-delay-2">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--cream);margin-bottom:28px">Gửi tin nhắn cho chúng tôi</h3>
+    <div class="form-group">
+      <label>Họ và tên</label>
+      <input type="text" placeholder="Nguyễn Văn A" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="email@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Nội dung</label>
+      <textarea placeholder="Tôi muốn tìm hiểu về sản phẩm..."></textarea>
+    </div>
+    <button class="btn-submit">Gửi Tin Nhắn</button>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="footer-brand">EUCEL</div>
+  <div class="footer-links">
+    <a href="#about">Về chúng tôi</a>
+    <a href="#products">Sản phẩm</a>
+    <a href="#values">Giá trị</a>
+    <a href="#contact">Liên hệ</a>
+    <a href="https://facebook.com/eucel.2026" target="_blank">Facebook</a>
+  </div>
+  <div class="footer-copy">© 2026 EUCEL. Natural Eucalyptus Cotton.</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  document.querySelector('.btn-submit').addEventListener('click', () => {
+    alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+  });
+</script>
+</body>
+</html>
